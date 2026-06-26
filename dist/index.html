@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dash Geometry Mini</title>
+  <script type="module" crossorigin src="/assets/index-B96atBtc.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-BTBOrTKW.css">
+</head>
+<body>
+  <div id="app">
+    <canvas id="gameCanvas"></canvas>
+
+    <div id="ui">
+        <main id="menuScreen" class="screen active">
+        <div class="logo">
+          <h1 class="gameTitle">
+            <img src="/assets/game-title.png" alt="Dash Geometry Mini" class="titleImageAsset" />
+          </h1>
+          
+        </div>
+
+        <div class="menuButtons">
+          <button id="iconKitButton" class="imageMenuButton" data-tooltip="Icon Kit">
+            <img src="/assets/btn-iconkit.png" alt="Icon Kit" />
+          </button>
+
+          <button id="playButton" class="imageMenuButton" data-tooltip="Play">
+            <img src="/assets/btn-play.png" alt="Play" />
+          </button>
+
+          <button id="chestButton" class="imageMenuButton" data-tooltip="Chest Reward">
+            <img src="/assets/btn-chest.png" alt="Chest Reward" />
+          </button>
+
+          <button id="settingsButton" class="settingsMenuButton" data-tooltip="Settings" aria-label="Settings"><img src="/assets/settings.png" alt="Settings"></button>
+        </div>
+      </main>
+
+      <main id="settingsScreen" class="screen">
+        <section class="settingsPanel" aria-label="Settings">
+          <h1>Settings</h1>
+
+          <label class="settingsRow">
+            <span>Music</span>
+            <input id="musicVolumeSlider" type="range" min="0" max="100" value="48">
+            <strong id="musicVolumeValue">48%</strong>
+          </label>
+
+          <label class="settingsRow">
+            <span>SFX</span>
+            <input id="sfxVolumeSlider" type="range" min="0" max="100" value="75">
+            <strong id="sfxVolumeValue">75%</strong>
+          </label>
+
+          <label class="settingsToggleRow">
+            <span>Menu Music</span>
+            <input id="menuMusicToggle" type="checkbox" checked>
+            <i></i>
+          </label>
+
+          <button id="settingsBackButton" class="settingsBackButton">Back</button>
+        </section>
+      </main>
+
+            <main id="iconScreen" class="screen">
+        <h1>Icon Kit</h1>
+        <p>Customize your 3D wire cube</p>
+
+        <section id="iconCustomizerPanel" class="iconCustomizerPanel" aria-label="Cube color customizer">
+          <div id="hollowCubePreview" class="wireCubeStage" aria-label="Selected cube preview">
+            <span class="wireCube edge front top"></span>
+            <span class="wireCube edge front bottom"></span>
+            <span class="wireCube edge front left"></span>
+            <span class="wireCube edge front right"></span>
+
+            <span class="wireCube edge back top"></span>
+            <span class="wireCube edge back bottom"></span>
+            <span class="wireCube edge back left"></span>
+            <span class="wireCube edge back right"></span>
+
+            <span class="wireCube edge connect topLeft"></span>
+            <span class="wireCube edge connect topRight"></span>
+            <span class="wireCube edge connect bottomLeft"></span>
+            <span class="wireCube edge connect bottomRight"></span>
+
+            <span class="wireCube centerCube"></span>
+          </div>
+
+          <div class="colorPalettePanel">
+            <div class="paletteHeader">Cube colors</div>
+
+            <label class="paletteRow edgeRow">
+              <span class="paletteLabel">Edges</span>
+              <button type="button" id="iconEdgeColorButton" class="colorWellButton" aria-label="Choose edge color"><span id="iconEdgeColorChip"></span></button>
+              <input id="iconEdgeColor" class="hiddenColorInput" type="color" value="#00cc55">
+            </label>
+
+            <div class="swatchStrip" data-swatch-target="edge" aria-label="Edge presets">
+              <button type="button" data-color-swatch="#00cc55" style="--swatch:#00cc55"></button>
+              <button type="button" data-color-swatch="#00eaff" style="--swatch:#00eaff"></button>
+              <button type="button" data-color-swatch="#ffea00" style="--swatch:#ffea00"></button>
+              <button type="button" data-color-swatch="#ff3bd5" style="--swatch:#ff3bd5"></button>
+              <button type="button" data-color-swatch="#ffffff" style="--swatch:#ffffff"></button>
+            </div>
+
+            <label class="paletteRow centerRow">
+              <span class="paletteLabel">Center</span>
+              <button type="button" id="iconCenterColorButton" class="colorWellButton" aria-label="Choose center color"><span id="iconCenterColorChip"></span></button>
+              <input id="iconCenterColor" class="hiddenColorInput" type="color" value="#00aaff">
+            </label>
+
+            <div class="swatchStrip" data-swatch-target="center" aria-label="Center presets">
+              <button type="button" data-color-swatch="#00aaff" style="--swatch:#00aaff"></button>
+              <button type="button" data-color-swatch="#35ff7b" style="--swatch:#35ff7b"></button>
+              <button type="button" data-color-swatch="#ff6a00" style="--swatch:#ff6a00"></button>
+              <button type="button" data-color-swatch="#9d4cff" style="--swatch:#9d4cff"></button>
+              <button type="button" data-color-swatch="#111111" style="--swatch:#111111"></button>
+            </div>
+          </div>
+        </section>
+
+        <button id="backButton" class="iconBackButton" aria-label="Back to main menu"><img src="/assets/CustomBackArrowPurple.png" alt="Back"></button>
+      </main>
+      <main id="pauseScreen" class="screen">
+        <h1 class="levelPauseTitle">Level Paused</h1>
+        <p class="bestScoreText">Current Best: <span id="bestProgressText">0%</span></p>
+        
+        <div class="pauseButtons">
+          <button id="resumeButton" class="bigButton">▶ Resume</button>
+          <button id="pauseHomeButton" class="smallButton">🏠 Main Menu</button>
+        </div>
+      </main>
+
+      <main id="gameHUD" class="screen">
+        <div id="hudTop">
+          <div id="progressBarOuter">
+            <div id="progressBarInner"></div>
+          </div>
+          <div id="progressPercentText">0.00% / 0.00%</div>
+        </div>
+
+        <div id="gameMessage">
+          Press Space / Tap to Jump
+        </div>
+      </main>
+
+      <main id="winScreen" class="screen">
+        <h1>Level Complete!</h1>
+        <p>+1 Star, +25 Orbs</p>
+        <button id="winMenuButton" class="bigButton">Menu</button>
+      </main>
+    </div>
+  </div>
+
+</body>
+</html>
